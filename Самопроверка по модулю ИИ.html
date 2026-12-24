@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Самопроверка по модулю ИИ</title>
+<style>
+:root{--ink:#1f2430;--muted:#5b6472;--line:#e3e7ee;--bg:#f7f8fb;--card:#ffffff;--accent:#2563eb;--accent2:#7c3aed;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 80px}
+.hero{background:linear-gradient(135deg,#1f2430,#312e81);color:#fff;border-radius:22px;padding:44px 40px;margin:8px 0 26px}
+.hero .kicker{letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:#9db4ff;font-weight:600;margin:0 0 10px}
+.hero h1{margin:0 0 10px;font-size:34px;line-height:1.15}
+.hero p{margin:0;color:#cdd6f3;font-size:16px}
+.hero .author{display:inline-block;margin-top:18px;border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13px;color:#e8ecff}
+h2{font-size:22px;margin:38px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .n{width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.hero{padding:28px 20px}.wrap{padding:18px 14px 60px}}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f8;font-weight:600;color:#334}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.b-primary{background:#dbeafe;color:#1d4ed8}
+.b-sub{background:#ede9fe;color:#5b21b6}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+code{background:#eef1f6;padding:1px 6px;border-radius:6px;font-size:12.5px}
+ul{margin:6px 0 6px 18px}li{margin:3px 0}
+.step{display:flex;gap:12px;margin:10px 0}
+.step .c{width:26px;height:26px;flex:none;border-radius:8px;background:var(--accent2);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.note{font-size:13px;color:var(--muted)}
+.foot{margin-top:52px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:22px}
+.tag{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.tcenter{text-align:center}
+</style></head><body>
+<div class="wrap">
+
+<div class="hero">
+<p class="kicker">Практикум в OpenCode · Самопроверка</p>
+<h1>Самопроверка по модулю «Основы искусственного интеллекта»</h1>
+<p>Два агента: один проводит тестирование студента по разделам модуля, второй проверяет ответы, строит свод по разделам и рекомендует, какой материал перечитать.</p>
+<span class="author">Игнатов Дмитрий Алексеевич</span>
+</div>
+
+<h2><span class="n">1</span> О кейсе</h2>
+<div class="card">
+<p>Модуль «Основы искусственного интеллекта» разбит на <b>8 разделов (Р1–Р8)</b>. Самопроверка отвечает на три вопроса: какие разделы студент уже усвоил, где есть пробелы и какой материал открыть в первую очередь. Тест ведёт агент <code>ai-module-tester</code>; проверяет ответы, сводит по разделам и советует материал агент <code>ai-result-reviewer</code> по навыку <code>module-selfcheck</code>.</p>
+<div class="grid2">
+<div class="card">
+<p class="tag">Роль участника</p>
+<p>Преподаватель (или студент), запускающий самопроверку по модулю ИИ.</p>
+</div>
+<div class="card">
+<p class="tag">Результат</p>
+<p>Свод по вопросам и разделам, итоговый уровень и до трёх рекомендаций «какой подраздел перечитать».</p>
+</div>
+</div>
+<p class="tag">Инструменты: <code>ai-module-tester</code> (primary) · <code>ai-result-reviewer</code> (subagent) · навык <code>module-selfcheck</code> · модель GigaChat 4 708B в Cloud.ru</p>
+</div>
+
+<h2><span class="n">2</span> Модуль: 8 разделов</h2>
+<div class="card">
+<table>
+<tr><th>Код</th><th>Раздел</th><th>Коротко о чём</th></tr>
+<tr><td>Р1</td><td>Введение в ИИ</td><td>Понятия, история, «слабый» и «сильный» ИИ, сферы применения</td></tr>
+<tr><td>Р2</td><td>Машинное обучение</td><td>С учителем / без учителя / с подкреплением, пере- и недообучение, split</td></tr>
+<tr><td>Р3</td><td>Нейронные сети и глубокое обучение</td><td>Перцептрон, функция активации, backpropagation, CNN, RNN</td></tr>
+<tr><td>Р4</td><td>Обработка естественного языка (NLP)</td><td>Токенизация, эмбеддинги, TF-IDF, attention</td></tr>
+<tr><td>Р5</td><td>Большие языковые модели и генеративный ИИ</td><td>LLM, трансформер, fine-tuning, RAG, галлюцинации</td></tr>
+<tr><td>Р6</td><td>Промпт-инжиниринг</td><td>Системный промпт, few-shot, chain-of-thought, ограничения</td></tr>
+<tr><td>Р7</td><td>Оценка качества и валидация</td><td>accuracy, precision, recall, F1, матрица ошибок, бенчмарки</td></tr>
+<tr><td>Р8</td><td>Этика, безопасность и ответственное применение ИИ</td><td>Предвзятость, приватность, прозрачность, ИИ-грамотность</td></tr>
+</table>
+<p class="note">Полный конспект разделов — <code>Данные/Разделы модуля ИИ.md</code>, материал для рекомендаций — <code>Данные/Материалы для подготовки.md</code>.</p>
+</div>
+
+<h2><span class="n">3</span> Банк вопросов и режимы прогона</h2>
+<div class="card">
+<p>Банк — <b>24 вопроса</b>, по 3 на каждый из 8 разделов (Р1.1–Р1.3 … Р8.1–Р8.3). У каждого вопроса 4 варианта ответа <b>A–D</b>, ровно один правильный. Ключ и обоснование студенту не показываются.</p>
+<p class="note"><b>Обозначения.</b> <b>Р1–Р8</b> — коды разделов модуля («Р» = раздел); код вопроса <b>Р&lt;раздел&gt;.&lt;номер&gt;</b> (например Р3.1 = раздел «Нейронные сети», вопрос 1). В итогах <b>R1–R3</b> — приоритетные рекомендации «что перечитать» (R1 — в первую очередь), каждая указывает подраздел материала для подготовки, например Р3.1–3.2.</p>
+<table>
+<tr><th>Режим</th><th>Вопросы</th><th>Сколько</th><th>Когда применять</th></tr>
+<tr><td><b>Короткий</b> (по умолчанию)</td><td>по одному на раздел: <code>.1</code> → Р1.1…Р8.1</td><td>8</td><td>быстрая проверка</td></tr>
+<tr><td>Повтор короткий</td><td><code>.2</code> (затем <code>.3</code>) каждого раздела</td><td>8</td><td>повторный прогон без тех же вопросов</td></tr>
+<tr><td><b>Полный</b></td><td>все вопросы банка, по 3 на раздел</td><td>24</td><td>системная проверка, 20–25 мин</td></tr>
+</table>
+<p class="note">По разделу в коротком прогоне ровно один вопрос: вердикт <code>1/1</code> усвоен либо <code>0/1</code> перечитать подраздел. Вариант «2/3 — просмотреть темы» в коротком прогоне не применяется.</p>
+</div>
+
+<h2><span class="n">4</span> Как проходит прогон</h2>
+<div class="card">
+<div class="step"><div class="c">1</div><div><b>Запуск.</b> Выберите <code>ai-module-tester</code> в списке агентов, отправьте «Запусти самопроверку» (короткий) или «Запусти полный прогон».</div></div>
+<div class="step"><div class="c">2</div><div><b>Тест.</b> Агент задаёт вопросы по одному (текст + варианты A–D), фиксирует код вопроса и ответ студента (буква или текст варианта, либо «пропуск»). Правильный ответ не подсказывается.</div></div>
+<div class="step"><div class="c">3</div><div><b>Проверка.</b> Когда ответы собраны, <code>ai-module-tester</code> вызывает <code>ai-result-reviewer</code> в новом контексте: режим, набор и коды вопросов, ответы студента дословно, пути к <code>Вопросы и ответы теста.md</code>, <code>Правила проверки.md</code>, <code>Материалы для подготовки.md</code> и <code>Разделы модуля ИИ.md</code>.</div></div>
+<div class="step"><div class="c">4</div><div><b>Свод и уровень.</b> Проверяющий оценивает каждый ответ (1 балл за верный по смыслу, 0 за ошибку/пропуск), сводит по разделам Р1–Р8 и определяет итоговый уровень.</div></div>
+<div class="step"><div class="c">5</div><div><b>Рекомендации.</b> До трёх приоритетных R1–R3 — что почитать в первую очередь, с конкретным подразделом <code>Материалы для подготовки.md</code>. Агент-тестировщик показывает свод и рекомендации в чате.</div></div>
+</div>
+
+<h2><span class="n">5</span> Агенты и навык</h2>
+<div class="grid2">
+<div class="card">
+<p class="tag"><span class="badge b-primary">primary</span> Агент 1 · тестировщик</p>
+<p><b>ai-module-tester</b> — ведёт тест: выбирает режим, задаёт вопросы, собирает ответы, вызывает проверяющего, показывает итог. Права: чтение данных, навык <code>module-selfcheck</code>, субагент <code>ai-result-reviewer</code>.</p>
+</div>
+<div class="card">
+<p class="tag"><span class="badge b-sub">subagent</span> Агент 2 · проверяющий</p>
+<p><b>ai-result-reviewer</b> — оценивает ответы по ключу, строит свод по разделам, определяет уровень, даёт R1–R3. Вопросы не задаёт. Файлы не создаёт — возвращает результат ведущему.</p>
+</div>
+</div>
+<div class="card" style="margin-top:14px">
+<p class="tag">Навык <code>module-selfcheck</code> — общий чек-лист обоих агентов</p>
+<ul>
+<li><b>Тестировщику:</b> выбрать режим → задать вопрос (без ключа) → принять ответ (буква/текст/«пропуск») → вызвать <code>ai-result-reviewer</code> с кодами, ответами и путями → показать свод и рекомендации.</li>
+<li><b>Проверяющему:</b> загрузить правила и банк → 1 балл за верный по смыслу ответ, 0 иначе → свести по разделам (полный: 3/3 · 2/3 · 0–1/3; короткий: 1/1 · 0/1) → уровень по доле верных → до трёх R с подразделом → отметить непроверенные разделы → вернуть результат, файлы не менять.</li>
+</ul>
+</div>
+
+<h2><span class="n">6</span> Правила проверки и уровни</h2>
+<div class="card">
+<p><b>За вопрос:</b> 1 балл, если ответ совпадает с ключом по смыслу (буква варианта или текст варианта), иначе 0. Двусмысленный ответ — 0 с пометкой «ответ неясен», пустой или пропущенный — 0 с пометкой «пропуск».</p>
+<table>
+<tr><th>Доля верных</th><th>Уровень</th><th>Что делать</th></tr>
+<tr><td>≥ 80% (20–24 / 7–8)</td><td class="ok">отличный</td><td>модуль освоен; точечно повторить разделы с ошибками</td></tr>
+<tr><td>60–&lt;80% (15–19 / 5–6)</td><td class="warn">хороший</td><td>перечитать разделы с ошибками, особенно с 0–1 баллом</td></tr>
+<tr><td>40–&lt;60% (10–14 / 4)</td><td>удовлетворительный</td><td>системно перечитать разделы с баллом ≤ 1</td></tr>
+<tr><td>&lt; 40% (0–9 / 0–3)</td><td class="bad">слабый</td><td>повторное изучение всего модуля, начиная с Р2, Р5 и Р7</td></tr>
+</table>
+<p class="note">Пороги одинаковы для 24 и для 8 вопросов. Рекомендация всегда ссылается на конкретный подраздел (например, «Р3.1–3.2»), не на весь модуль без уточнения.</p>
+</div>
+
+<h2><span class="n">7</span> Пример прогона (короткий режим, 8 вопросов)</h2>
+<div class="card">
+<p>Учебный пример из <code>Результаты/Примеры/</code> — <code>01-тест.md</code> и <code>02-свод.md</code>. Служебный разбор для ведущего (студенту ключи и основания не показываются). Ответы студента: Р1.1=A (0), Р2.1=B (1), Р3.1=D (0), Р4.1=A (1), Р5.1=C (0), Р6.1=A (1), Р7.1=C (1), Р8.1=A (1).</p>
+<table>
+<tr><th>Раздел</th><th>Балл</th><th>Вердикт</th><th>Что перечитать</th></tr>
+<tr><td>Р1. Введение в ИИ</td><td>0/1</td><td class="bad">не усвоен</td><td>подраздел Р1.2 «слабый vs сильный ИИ»</td></tr>
+<tr><td>Р2. Машинное обучение</td><td>1/1</td><td class="ok">усвоен</td><td>—</td></tr>
+<tr><td>Р3. Нейронные сети</td><td>0/1</td><td class="bad">не усвоен</td><td>подраздел Р3.1 «перцептрон»</td></tr>
+<tr><td>Р4. NLP</td><td>1/1</td><td class="ok">усвоен</td><td>—</td></tr>
+<tr><td>Р5. Большие языковые модели</td><td>0/1</td><td class="bad">не усвоен</td><td>подраздел Р5.3 «RAG и галлюцинации»</td></tr>
+<tr><td>Р6. Промпт-инжиниринг</td><td>1/1</td><td class="ok">усвоен</td><td>—</td></tr>
+<tr><td>Р7. Оценка качества</td><td>1/1</td><td class="ok">усвоен</td><td>—</td></tr>
+<tr><td>Р8. Этика и ответственное применение</td><td>1/1</td><td class="ok">усвоен</td><td>—</td></tr>
+</table>
+<p><b>Итог:</b> 5 из 8 (62,5%) → <span class="badge b-primary">хороший</span>. Рекомендации: <b>R1</b> Р3.1 перцептрон и функция активации · <b>R2</b> Р1.2 слабый/сильный ИИ · <b>R3</b> Р5.3 RAG и галлюцинации.</p>
+</div>
+
+<div class="card">
+<p class="tag tcenter">Сравнение способов · 24 против 8 вопросов</p>
+<p class="tcenter">Полный прогон даёт вердикт по разделу на 3 вопросах (3/3 · 2/3 · 0–1/3) и надёжный уровень. Короткий прогон — быстрая проверка по одному вопросу на раздел и рекомендации по подразделам; при повторном прогоне вопросы меняются (.2, .3), чтобы не повторять те же формулировки.</p>
+</div>
+
+<div class="foot">
+<p>Спасибо за внимание!</p>
+<p>Кейс «Самопроверка по модулю ИИ» · <code>02_Рабочая_папка_участника/</code> — проект OpenCode · агенты и навык в <code>03_Библиотека_агентов_и_Skills/</code></p>
+</div>
+
+</div>
+</body></html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогон теста — короткий режим (8 вопросов)</title>
+<style>
+:root{--ink:#1f2430;--muted:#5b6472;--line:#e3e7ee;--bg:#f7f8fb;--card:#fff;--accent:#2563eb;--ok:#16a34a;--bad:#dc2626;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 70px}
+.hero{background:linear-gradient(135deg,#1f2430,#312e81);color:#fff;border-radius:20px;padding:34px 30px;margin:6px 0 22px}
+.hero .kicker{letter-spacing:.12em;font-size:12px;text-transform:uppercase;color:#9db4ff;font-weight:600;margin:0 0 8px}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.2}
+.hero p{margin:0;color:#cdd6f3;font-size:14.5px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0}
+.q .head{font-weight:700;color:var(--accent);margin-bottom:6px;font-size:14.5px}
+.q .stem{font-weight:600;margin:2px 0 10px;font-size:15px}
+.opt{font-size:14.5px;margin:3px 0 3px 0;padding-left:8px}
+.opt b{color:#334;min-width:22px;display:inline-block}
+.opt i{color:#455}
+.ans{margin-top:10px;font-size:14.5px;font-weight:600}
+.okc{color:var(--ok)} .badc{color:var(--bad)}
+.prompt{color:var(--muted);font-size:13.5px;margin-top:8px;font-style:italic}
+.div{text-align:center;color:var(--muted);font-size:12px;margin:6px 0;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:10px;overflow:hidden;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef2f8;font-weight:600;color:#334}
+.badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.b-ok{background:#dcfce7;color:#166534}.b-bad{background:#fee2e2;color:#991b1b}
+.foot{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
+code{background:#eef1f6;padding:1px 5px;border-radius:5px;font-size:12.5px}
+</style></head><body>
+<div class="wrap">
+
+<div class="hero">
+<p class="kicker">Самопроверка по модулю ИИ · короткий прогон</p>
+<h1>Прогон теста, 8 вопросов — по одному за раз</h1>
+<p>Оформление: каждый вопрос — отдельный блок с отступом; варианты ответа каждый с новой строки, буква жирным, текст курсивом; ответ студента цветным (зелёный — верно, красный — ошибка). Это служебный пример для ведущего: ключи и основания показаны только в итоговой таблице разбора; студенту они не выводятся.</p>
+</div>
+
+<div class="q">
+<div class="head">Р1. Введение в ИИ</div>
+<div class="stem">Вопрос Р1.1. Что из перечисленного лучше всего описывает «слабый» (узкий) ИИ?</div>
+<div class="opt"><b>A</b> — <i>Система с интеллектом уровня человека в любой задаче</i></div>
+<div class="opt"><b>B</b> — <i>Система, решающая одну конкретную задачу в ограниченной области</i></div>
+<div class="opt"><b>C</b> — <i>Программа, не использующая данные</i></div>
+<div class="opt"><b>D</b> — <i>Прототип будущего AGI</i></div>
+<div class="ans badc">Ответ студента: A — неверно (ключ B)</div>
+</div>
+
+<div class="q">
+<div class="head">Р2. Машинное обучение</div>
+<div class="stem">Вопрос Р2.1. Обучение с учителем отличается тем, что…</div>
+<div class="opt"><b>A</b> — <i>нет ни одной метки</i></div>
+<div class="opt"><b>B</b> — <i>есть размеченные пары «признаки → целевая метка»</i></div>
+<div class="opt"><b>C</b> — <i>агент получает вознаграждение от среды</i></div>
+<div class="opt"><b>D</b> — <i>данные всегда кластеризуются</i></div>
+<div class="ans okc">Ответ студента: B — верно</div>
+</div>
+
+<div class="q">
+<div class="head">Р3. Нейронные сети и глубокое обучение</div>
+<div class="stem">Вопрос Р3.1. Что вычисляет перцептрон?</div>
+<div class="opt"><b>A</b> — <i>среднее значение входов</i></div>
+<div class="opt"><b>B</b> — <i>взвешенную сумму входов плюс смещение, пропущенную через функцию активации</i></div>
+<div class="opt"><b>C</b> — <i>число слоёв сети</i></div>
+<div class="opt"><b>D</b> — <i>градиент функции потерь</i></div>
+<div class="ans badc">Ответ студента: D — неверно (ключ B)</div>
+</div>
+
+<div class="q">
+<div class="head">Р4. Обработка естественного языка</div>
+<div class="stem">Вопрос Р4.1. Что такое токенизация?</div>
+<div class="opt"><b>A</b> — <i>разбиение текста на элементарные единицы (токены)</i></div>
+<div class="opt"><b>B</b> — <i>перевод текста в речь</i></div>
+<div class="opt"><b>C</b> — <i>обучение модели с учителем</i></div>
+<div class="opt"><b>D</b> — <i>сжатие изображений</i></div>
+<div class="ans okc">Ответ студента: A — верно</div>
+</div>
+
+<div class="q">
+<div class="head">Р5. Большие языковые модели и генеративный ИИ</div>
+<div class="stem">Вопрос Р5.1. Что такое RAG (retrieval-augmented generation)?</div>
+<div class="opt"><b>A</b> — <i>подход, при котором модель при генерации обращается к внешним документам / базе знаний</i></div>
+<div class="opt"><b>B</b> — <i>обучение модели с нуля</i></div>
+<div class="opt"><b>C</b> — <i>удаление галлюцинаций навсегда</i></div>
+<div class="opt"><b>D</b> — <i>способ токенизации</i></div>
+<div class="ans badc">Ответ студента: C — неверно (ключ A)</div>
+</div>
+
+<div class="q">
+<div class="head">Р6. Промпт-инжиниринг</div>
+<div class="stem">Вопрос Р6.1. Что задаёт системный промпт?</div>
+<div class="opt"><b>A</b> — <i>роль, контекст и правила поведения модели на весь сеанс</i></div>
+<div class="opt"><b>B</b> — <i>только формат даты</i></div>
+<div class="opt"><b>C</b> — <i>число токенов на выходе</i></div>
+<div class="opt"><b>D</b> — <i>случайное значение температуры</i></div>
+<div class="ans okc">Ответ студента: A — верно</div>
+</div>
+
+<div class="q">
+<div class="head">Р7. Оценка качества и валидация</div>
+<div class="stem">Вопрос Р7.1. Точность (precision) — это…</div>
+<div class="opt"><b>A</b> — <i>доля верных ответов среди всех наблюдений</i></div>
+<div class="opt"><b>B</b> — <i>доля найденных настоящих положительных: TP / (TP + FN)</i></div>
+<div class="opt"><b>C</b> — <i>доля TP среди всех предсказанных положительных: TP / (TP + FP)</i></div>
+<div class="opt"><b>D</b> — <i>число слоёв сети</i></div>
+<div class="ans okc">Ответ студента: C — верно</div>
+</div>
+
+<div class="q">
+<div class="head">Р8. Этика, безопасность и ответственное применение ИИ</div>
+<div class="stem">Вопрос Р8.1. Предвзятость (bias) модели — это…</div>
+<div class="opt"><b>A</b> — <i>систематическое искажение результатов из-за нерепрезентативных данных, меток или правил</i></div>
+<div class="opt"><b>B</b> — <i>случайная единичная ошибка</i></div>
+<div class="opt"><b>C</b> — <i>высокая точность на тесте</i></div>
+<div class="opt"><b>D</b> — <i>отсутствие данных вообще</i></div>
+<div class="ans okc">Ответ студента: A — верно</div>
+</div>
+
+<div class="div">· итог разбора ·</div>
+<div class="q">
+<table>
+<tr><th>Код</th><th>Ответ</th><th>Ключ</th><th>Оценка</th><th>Основание</th></tr>
+<tr><td>Р1.1</td><td>A</td><td>B</td><td><span class="badge b-bad">0</span></td><td>«Слабый» ИИ — узкая система под конкретную задачу; AGI описан в варианте A.</td></tr>
+<tr><td>Р2.1</td><td>B</td><td>B</td><td><span class="badge b-ok">1</span></td><td>Обучение с учителем = размеченные пары вход–выход.</td></tr>
+<tr><td>Р3.1</td><td>D</td><td>B</td><td><span class="badge b-bad">0</span></td><td>Перцептрон — взвешенная сумма + смещение + функция активации; градиент (D) считает backpropagation.</td></tr>
+<tr><td>Р4.1</td><td>A</td><td>A</td><td><span class="badge b-ok">1</span></td><td>Токенизация — разбиение текста на токены.</td></tr>
+<tr><td>Р5.1</td><td>C</td><td>A</td><td><span class="badge b-bad">0</span></td><td>RAG — обращение к внешним документам при генерации; «удаление галлюцинаций навсегда» неверно.</td></tr>
+<tr><td>Р6.1</td><td>A</td><td>A</td><td><span class="badge b-ok">1</span></td><td>Системный промпт задаёт роль/контекст/правила на весь сеанс.</td></tr>
+<tr><td>Р7.1</td><td>C</td><td>C</td><td><span class="badge b-ok">1</span></td><td>Precision = TP/(TP+FP).</td></tr>
+<tr><td>Р8.1</td><td>A</td><td>A</td><td><span class="badge b-ok">1</span></td><td>Bias — систематическое искажение из-за данных/меток/правил.</td></tr>
+</table>
+<p style="margin-top:10px"><b>Итог:</b> 5 из 8 (62,5%) → <span class="badge b-ok">хороший</span>. Разделы с ошибками: Р1, Р3, Р5 → рекомендации R1–R3 перечитать Р3.1, Р1.2, Р5.3.</p>
+</div>
+
+<div class="foot">Прогон из выгрузки сессии <code>ses_d57efe8a8ffdMQUALshjv7X0PT</code> · переформатировано: по одному вопросу, варианты с новой строки, отступы, курсив и цвет.</div>
+</div>
+</body></html>
